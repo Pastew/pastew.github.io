@@ -13,6 +13,7 @@
     --border: #ddd;
     --badge-bg: #e8e8e8;
     --badge-border: #ccc;
+    --gold: #f2b705;
     --font-heading: 'Oswald', sans-serif;
 }
 
@@ -226,15 +227,34 @@ section a {
     padding: 10px;
 }
 
+/* Gold ribbon with a notched end, for prize winners */
 .card-prize {
     position: absolute;
-    top: 10px;
+    top: 12px;
     left: 0;
     background: var(--text-strong);
-    color: var(--bg);
-    font-size: 0.75rem;
+    color: var(--text-strong);
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
     font-weight: bold;
-    padding: 4px 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 5px 24px 5px 12px;
+    isolation: isolate;
+}
+
+/* Border: the ribbon is dark, a slightly smaller gold copy sits on top of it */
+.card-prize,
+.card-prize::before {
+    clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 50%, 100% 100%, 0 100%);
+}
+
+.card-prize::before {
+    content: "";
+    position: absolute;
+    inset: 2px 3px 2px 2px;
+    background: var(--gold);
+    z-index: -1;
 }
 
 .card-body {
@@ -340,6 +360,12 @@ section a {
     font-size: 0.9rem;
     font-weight: bold;
     border: 1px solid var(--badge-border);
+}
+
+.project-badge.prize {
+    background: var(--gold);
+    border: 2px solid var(--text-strong);
+    text-transform: uppercase;
 }
 
 .project-media {
