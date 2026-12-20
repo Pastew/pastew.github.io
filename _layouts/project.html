@@ -1,0 +1,45 @@
+---
+layout: default
+---
+{%- comment -%}
+    Badge: `when` if the project sets it (e.g. "November 2025"), otherwise the year from `date`.
+    Projects are sorted by date, oldest first - so page.next is the NEWER project, page.previous the OLDER one.
+{%- endcomment -%}
+{%- assign year = page.date | date: '%Y' -%}
+
+<a href="{{ '/' | relative_url }}" class="back-link">← All projects</a>
+
+<article class="project-card">
+    <div class="project-header">
+        <h2 class="project-title">{% include project-title.html project=page %}</h2>
+        <span class="project-badge">{{ page.when | default: year }}</span>
+        {%- if page.prize %}
+        <span class="project-badge">{{ page.prize }}</span>
+        {%- endif %}
+    </div>
+
+    <div class="project-media">
+        {%- if page.youtube %}
+        <iframe src="https://www.youtube.com/embed/{{ page.youtube }}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        {%- elsif page.image %}
+        <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt }}"{% if page.image_small %} class="small"{% endif %}>
+        {%- endif %}
+    </div>
+
+    <div class="project-content">
+{{ content }}
+        {%- if page.links %}
+        <h3>Links</h3>
+        <div class="project-links">
+            {%- for link in page.links %}
+            <a href="{{ link.url }}" target="_blank" class="project-link">{{ link.label }}</a>
+            {%- endfor %}
+        </div>
+        {%- endif %}
+    </div>
+</article>
+
+<nav class="project-pager">
+    {% if page.next %}<a href="{{ page.next.url | relative_url }}" class="pager-link prev">← {% include project-title.html project=page.next %}</a>{% else %}<span></span>{% endif %}
+    {% if page.previous %}<a href="{{ page.previous.url | relative_url }}" class="pager-link next">{% include project-title.html project=page.previous %} →</a>{% else %}<span></span>{% endif %}
+</nav>

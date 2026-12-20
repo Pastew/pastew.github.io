@@ -1,0 +1,21 @@
+{%- assign p = include.project -%}
+<a href="{{ p.url | relative_url }}" class="project-tile">
+    <div class="card-thumb{% unless p.youtube %} contain{% endunless %}">
+        {%- if p.youtube %}
+        <img src="https://img.youtube.com/vi/{{ p.youtube }}/hqdefault.jpg" alt="" loading="lazy">
+        {%- else %}
+        <img src="{{ p.image | relative_url }}" alt="" loading="lazy">
+        {%- endif %}
+        {%- if p.prize %}
+        <span class="card-prize">🏆 {{ p.prize }}</span>
+        {%- endif %}
+    </div>
+    <div class="card-body">
+        <h2 class="card-title">{{ p.title }}</h2>
+        <p class="card-desc">{{ p.short }}</p>
+        <div class="card-footer">
+            <span class="card-year">{{ p.date | date: '%Y' }}</span>
+            {%- for tag in p.tags %}<span class="card-tag">{{ tag }}</span>{% endfor %}
+        </div>
+    </div>
+</a>

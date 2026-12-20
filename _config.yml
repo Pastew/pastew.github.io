@@ -1,0 +1,25 @@
+title: pastew.com
+
+# Projects from this date on are "AI era"; the projects page shows a divider before older ones
+ai_era_start: 2025-05-01
+
+# Each project is one file in _projects/ -> served at /projects/<file-name>.html
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name.html
+
+defaults:
+  - scope:
+      path: ""
+      type: projects
+    values:
+      layout: project
+      nav: projects
+
+exclude:
+  - README.md
+
+# Keep straight quotes in project texts (don't turn ' and " into curly ones)
+kramdown:
+  smart_quotes: ["apos", "apos", "quot", "quot"]
